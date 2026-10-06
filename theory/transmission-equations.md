@@ -79,7 +79,7 @@ $$
 
 where $$\theta_j$$ is obtained from Snell’s law.
 
-Note that the cosines in the denominator are **crossed**: $$\theta_j$$ pairs with $$Z_i$$ and $$\theta_i$$ with $$Z_j$$. This is the standard oblique-incidence acoustic result $$4W_iW_j/(W_i+W_j)^2$$ written with the angle-corrected impedances $$W_m = Z_m/\cos\theta_m$$. The uncrossed form agrees at normal incidence but over-estimates transmission at oblique incidence (for Si/SiGe LA at 1 THz, 0.990 instead of 0.928 at 60°). FreePATHS used the uncrossed denominator until 2026-09-25; results produced with `VerticalPlane` or `RectangularBulk` before that date are slightly under-reflective at oblique incidence.
+Note that the cosines in the denominator are **crossed**: $$\theta_j$$ pairs with $$Z_i$$ and $$\theta_i$$ with $$Z_j$$. This is the standard oblique-incidence acoustic result $$4W_iW_j/(W_i+W_j)^2$$ written with the angle-corrected impedances $$W_m = Z_m/\cos\theta_m$$. The uncrossed form agrees at normal incidence but over-estimates transmission at oblique incidence (for Si/SiGe LA at 1 THz, 0.990 instead of 0.928 at 60°). FreePATHS used the uncrossed denominator until 2026-09-25; results produced with `VerticalPlane` before that date are slightly under-reflective at oblique incidence.
 
 The MTM detailed-balance prefactor of Eq. 25 in \[1],
 
@@ -160,6 +160,8 @@ The 2T product allows the inclusion to act as a virtual slab, forcing an entry (
 A simple per-frequency, per-branch model that captures roughness at both interfaces while respecting detailed balance between AMM and DMM.
 
 By contrast, if the geometry involves only a single Si/SiGe boundary (for example, a rectangle of SiGe inside the Si sample), the proper choice is the 1T case: drop the 2T formula and use the single-interface SMMM instead.
+
+> **Not currently implemented.** The 1T code path (`alpha_total_1T` and the `RectangularBulk` scatterer that was its only caller) was removed in October 2026 as unfinished work — it had never been functional. The single-interface equations above remain correct and are the building blocks `alpha_total_2T` uses for each of its two crossings, so a 1T scatterer can be recoded from this page if a single-boundary inclusion is needed.
 
 ***
 
