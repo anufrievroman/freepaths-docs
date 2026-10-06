@@ -180,9 +180,6 @@ VerticalPlane(position_x=0, inner_material='SiGe', outer_material=MEDIA, depth =
 
 The transmission will be calculated using the [equations from this section](../basic-tutorials/thin-layers.md).
 
-➡️ `BULKS` : list\
-Bulks represent rectangular inclusions of another material embedded in the simulation domain (for example a SiGe block inside a Si matrix). Phonon transmission and reflection at the inclusion boundary are calculated with the same spectral hybrid transmission model as interfaces, [explained here](../theory/transmission-equations.md). See the [RectangularBulk class in scatterers.py](https://github.com/anufrievroman/freepaths/blob/master/freepaths/scatterers.py) for the available parameters.
-
 #### Multiprocessing and resources
 
 ```python

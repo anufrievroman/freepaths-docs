@@ -78,5 +78,5 @@ $$
 p = exp(-16 \pi ^2 \sigma^2 cos^2(\alpha) / \lambda ^2)
 $$
 
-where _p_ is the specularity probability (number between zero and one), σ is the surface roughness, α is the angle to the surface, and λ is the phonon wavelength.
+where _p_ is the specularity probability (number between zero and one), σ is the surface roughness, α is the angle to the surface, and λ is the phonon wavelength. The wavelength is $$\lambda = 2\pi/k$$, with the wavevector _k_ read from the tabulated dispersion and carried on the phonon. It is **not** $$v_g/f$$: the two agree only for a linear (Debye) dispersion, where the group and phase velocities are equal.
 
