@@ -49,8 +49,10 @@ $$
 **Seebeck coefficient:**
 
 $$
-S = -\frac{qk_B}{\sigma} \int \Xi(E) \left(-\frac{\partial f}{\partial E}\right) \left(\frac{E - E_f}{k_BT}\right) dE
+S = \mp\frac{qk_B}{\sigma} \int \Xi(E) \left(-\frac{\partial f}{\partial E}\right) \left(\frac{E - E_f}{k_BT}\right) dE
 $$
+
+with the minus sign for electrons (n-type, `IS_CARRIER_ELECTRON = True`) and the plus sign for holes (p-type).
 
 **Power factor:**
 
@@ -89,11 +91,13 @@ If no phonon κ file is found, FreePATHS will print a warning and skip the ZT ou
 
 C is a calibration constant that bridges the MC simulation output to physically meaningful units. The MC simulation produces raw time-of-flight values, which do not carry the correct dimensions or scale to be used directly as a TDF. C corrects for this.
 
-C is defined as the ratio of the analytical BTE conductivity for the pristine bulk material to the raw MC-derived conductivity for the same pristine material:
+C is defined as the ratio of the analytical BTE conductivity for the pristine bulk material to the raw MC-derived conductivity for the same pristine material, averaged over the Fermi-level sweep:
 
 $$
-C = \frac{\sigma_\mathrm{BTE}}{\sigma_\mathrm{MC,\,raw}}
+C = \left\langle \frac{\sigma_\mathrm{BTE}(E_f)}{\sigma_\mathrm{MC,\,raw}(E_f)} \right\rangle_{E_f}
 $$
+
+where the raw MC conductivity is computed from $$\Xi_\mathrm{MC,\,raw}(E) = F(E)\,g(E)$$.
 
 where the analytical (bulk) conductivity in the numerator is computed from:
 
@@ -101,7 +105,7 @@ $$
 \Xi_\mathrm{bulk}(E) = \frac{\Lambda}{3} \cdot v(E) \cdot g(E)
 $$
 
-with $$\Lambda$$ the bulk electron mean free path, $$v(E) = \sqrt{2E/m^*}$$ the group velocity, and $$g(E)$$ the 3D density of states. The factor of 1/3 is the 3D angular average $$\langle v_x^2/v^2 \rangle$$. This is the exact BTE result for a pristine crystal with acoustic phonon scattering only. The denominator is the conductivity obtained from the MC simulation of the same pristine structure.
+with $$\Lambda$$ the bulk electron mean free path, $$v(E) = \sqrt{2E/m_c}$$ the group velocity with the conductivity effective mass $$m_c$$, and $$g(E) = \frac{1}{2\pi^2}\left(\frac{2m_d}{\hbar^2}\right)^{3/2}\sqrt{E}$$ the 3D density of states with the density-of-states effective mass $$m_d$$. The factor of 1/3 is the 3D angular average $$\langle v_x^2/v^2 \rangle$$. With `DOPING_CONCENTRATION = 0`, $$\Lambda$$ is the constant `ELECTRON_MFP` (acoustic phonon scattering) and this is the exact BTE result for a pristine crystal. With a doping concentration, $$\Lambda$$ becomes energy dependent, $$1/\Lambda(E) = 1/\Lambda_\mathrm{ac} + 1/\Lambda_\mathrm{ii}(E)$$, where $$\Lambda_\mathrm{ii}$$ is the Brooks–Herring ionized-impurity mean free path. The denominator is the conductivity obtained from the MC simulation of the same pristine structure.
 
 Once C is determined this way, it is kept fixed and reused for any nanostructured geometry. The nanostructuring effect then appears entirely through the change in the simulated travel times, not through C.
 

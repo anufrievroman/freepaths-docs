@@ -21,7 +21,7 @@ $$
 = T_{1}(\theta_i,\omega,p)\,\times\,T_{2}(\theta_t,\omega,p)
 $$
 
-where $$\theta_i$$ is the incident angle in Si, $$\theta_t$$ is the transmitted angle inside SiGe determined by Snell’s law (4), $$\omega$$ is the angular frequency, and $$p$$ the branch/polarization. The SMMM model is used in the simulation and is summarized here. A detailed description is provided in \[1].
+where $$\theta_i$$ is the incident angle in Si, measured from the interface normal, $$\theta_t$$ is the transmitted angle inside SiGe determined by Snell’s law (4), $$\omega$$ is the angular frequency, and $$p$$ the branch/polarization. The SMMM model is used in the simulation and is summarized here. A detailed description is provided in \[1].
 
 ***
 
@@ -46,7 +46,7 @@ $$
 \frac{v_{g,j}(\omega,p)}{\sin\theta_j}
 $$
 
-with $$\theta_i$$ the incident angle between the projection to the x-y plane and y-axis and $$\theta_j$$ the exit angle, $$v_i$$ and $$v_j$$ are the group velocities of the incident and transmitted material, respectively. In case of:
+with $$\theta_i$$ the angle of incidence, i.e. the angle between the phonon direction and the interface normal. For the interface normal to _x_ it is $$\theta_i = \arccos(|\cos\phi\,\sin\theta|)$$ in terms of the motion angles θ and φ (see [Other equations](equations.md)); this is the angle in 3D, and FreePATHS used the in-plane angle $$\pi/2-\theta$$ until November 2026, which treated out-of-plane phonons as closer to normal incidence and missed total internal reflection for some of them. $$\theta_j$$ is the exit angle, $$v_i$$ and $$v_j$$ are the group velocities of the incident and transmitted material, respectively. In case of:
 
 $$
 \bigl|\tfrac{v_{g,j}}{v_{g,i}}\sin\theta_i\bigr|>1
