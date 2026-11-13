@@ -41,12 +41,28 @@ Besides the surface scattering, phonons experience internal scattering from phon
 At each internal scattering event, the event is attributed to one of two physical channels based on the ratio of their rates:
 
 - **Inelastic channel** (Umklapp, 4-phonon): anharmonic processes that exchange energy with the phonon bath. The phonon's branch and frequency are redrawn from the dispersion-weighted distribution, proportional to the mode heat capacity divided by the inelastic relaxation time. This rethermalization step is essential for correct thermal transport: without it, energy deposited into slow zone-edge modes cannot return to faster modes and thermal conductivity is strongly underestimated.
-- **Elastic channel** (impurity/mass-disorder, Rayleigh ∝ ω⁴): redirects the phonon without changing its frequency or branch. No rethermalization occurs.
+- **Elastic channel** (impurity/mass-disorder, Rayleigh ∝ ω⁴, and scattering on free carriers in doped material): redirects the phonon without changing its frequency or branch. No rethermalization occurs.
 
 The total scattering rate and the thermal conductivity are unaffected by this split; only the attribution of rethermalization events changes.
+
+### Scattering on free carriers
+
+In doped material the free electrons or holes scatter phonons through deformation-potential coupling, which reduces the lattice thermal conductivity on top of the usual phonon–phonon and point-defect channels. Setting `DOPING_CONCENTRATION > 0` adds this rate to the elastic channel (currently for silicon only):
+
+$$
+\frac{1}{\tau} = \frac{(m^* E_D)^2 \omega}{2 \pi \rho \hbar^3 v}, \qquad q = \omega / v < 2 k_F
+$$
+
+where _m\*_ is the carrier effective mass, _E\_D_ the deformation potential, ρ the mass density, _v_ the sound velocity, and $$k_F = (3\pi^2 n)^{1/3}$$ the Fermi wavevector of the carrier concentration _n_. The carrier type is taken from `IS_CARRIER_ELECTRON`, and _m\*_ and _E\_D_ follow the values fitted to doped-silicon thermal conductivity data by Asheghi _et al_. [1], interpolated in log₁₀(_n_).
+
+The cutoff at $$q = 2k_F$$ is the important feature: a phonon can only be scattered elastically across the Fermi surface if its wavevector fits inside it, so modes above that frequency are untouched. This makes the effect strongly temperature-dependent. At low temperature nearly all heat is carried by phonons below the cutoff and the conductivity is suppressed severely, while at room temperature most heat is carried by modes above the cutoff and the effect is modest. For silicon at _n_ = 2 × 10¹⁹ cm⁻³ the cutoff falls at about 1.6 THz, and the conductivity drops by roughly 80% at 10 K but only about 10% at 300 K.
 
 ### Distributions and statistics
 
 Once the simulation is over for a given phonon, the algorithm collects all the phonon properties (frequency, speed, path etc.), its entrance and exit angles, and other results and stores it in files. Then, the process repeats for the required number of phonons. After simulations for all phonons are done, the algorithm calculates various distributions and statistical facts about the simulation. For example, it calculates phonon spectrum at the beginning, phonon trajectories, phonon exit angle distribution, group velocities etc. The examples of the distribution are shown above in the picture. Then, it outputs all this information into the graphs and into .csv files. Examples below show scattering maps and statistics obtained using the Monte Carlo code for a [serpentine nanowire](https://pubs.rsc.org/en/content/articlelanding/2019/NR/C9NR03863A).
 
 <figure><img src="../.gitbook/assets/examplefreepaths.jpg" alt=""><figcaption><p>Examples of scattering maps and various distributions.</p></figcaption></figure>
+
+### References
+
+1. Asheghi _et al_., [J. Appl. Phys. 91, 5079 (2002)](https://doi.org/10.1063/1.1458057)
