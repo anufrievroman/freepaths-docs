@@ -59,6 +59,7 @@ The fraction of particles that pass through a duct with fully diffuse walls, ent
 | Film, 4 Λ               | Fuchs-Sondheimer  | 0.907         | 0.907         | +0.1%     |
 | Wire, 20 nm             | Casimir           | 45.2 W/m·K    | 45.8 W/m·K    | −1.4%     |
 | Wire, 40 nm             | Casimir           | 87.7 W/m·K    | 91.7 W/m·K    | −4.3%     |
+| Wire, 60 nm             | Casimir           | 139.8 W/m·K   | 137.5 W/m·K   | +1.7%     |
 | Wire, 80 nm             | Casimir           | 182.1 W/m·K   | 183.3 W/m·K   | −0.7%     |
 | Duct, length 0.5a       | Clausing          | 0.694         | 0.688         | +0.9%     |
 | Duct, length 1a         | Clausing          | 0.540         | 0.534         | +1.0%     |
