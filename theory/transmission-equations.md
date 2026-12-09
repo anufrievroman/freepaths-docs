@@ -79,7 +79,7 @@ $$
 
 where $$\theta_j$$ is obtained from Snell’s law.
 
-Note that the cosines in the denominator are **crossed**: $$\theta_j$$ pairs with $$Z_i$$ and $$\theta_i$$ with $$Z_j$$. This is the standard oblique-incidence acoustic result $$4W_iW_j/(W_i+W_j)^2$$ written with the angle-corrected impedances $$W_m = Z_m/\cos\theta_m$$. The uncrossed form agrees at normal incidence but over-estimates transmission at oblique incidence (for Si/SiGe LA at 1 THz, 0.990 instead of 0.928 at 60°). FreePATHS used the uncrossed denominator until 2026-09-25; results produced with `VerticalPlane` before that date are slightly under-reflective at oblique incidence.
+Note that the cosines in the denominator are **crossed**: $$\theta_j$$ pairs with $$Z_i$$ and $$\theta_i$$ with $$Z_j$$. This is the standard oblique-incidence acoustic result $$4W_iW_j/(W_i+W_j)^2$$ written with the angle-corrected impedances $$W_m = Z_m/\cos\theta_m$$. The uncrossed form agrees at normal incidence but over-estimates transmission at oblique incidence (for Si/SiGe LA at 1 THz, 0.990 instead of 0.928 at 60°).
 
 The MTM detailed-balance prefactor of Eq. 25 in \[1],
 
@@ -145,7 +145,7 @@ In practice, we compute wave vectors from the tabulated dispersions, then wavele
 #### Modeling notes (as coded)
 
 * **Elastic, branch-conserving scattering:** no inelasticity or polarization conversion; transmissions are branch-wise (LA/TA) and elastic.
-* **Total internal reflection (TIR):** if $$(v_{g,i}/v_{g,j})\sin\theta_i > 1$$, then $$\alpha^{\mathrm{Spec}}_{i\to j}=0$$ and only the diffuse formula contributes.
+* **Total internal reflection (TIR):** if $$(v_{g,j}/v_{g,i})\sin\theta_i \ge 1$$, the phonon cannot enter medium _j_. This is possible only when _j_ is the faster medium: a phonon entering a slower medium (Si → SiGe for most modes) bends towards the normal and is never totally reflected. In the two-interface (layer) case the code then returns zero total transmission.
 * **Independent sequential events:** the two interfaces (entry/exit) are treated as independent; coherent interference and internal multiple reflections are neglected for simplicity; this matches the intended use for thin, rough, incoherent mini-layers.
 * **Angle handling:** $$|\cos\theta|$$ is used in the AMM formula to avoid sign issues for grazing angles in numerical implementation.
 * **MTM prefactor omitted:** the specular channel implements Eq. 20 of \[1], not the MTM-corrected Eqs. 25–26; see the note under *Specular (AMM-like) transmission* above.

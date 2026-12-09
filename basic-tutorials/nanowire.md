@@ -28,7 +28,7 @@ This can be used to estimate the [thermal conductivity](../theory/themal-conduct
 
 For a simple nanowire, the [material and effective](../theory/themal-conductivity-calculation.md#effective-vs-material-thermal-conductivity) thermal conductivities are identical and equal to about 29 W/m·K, which is consistent with experimental observations. Note that this short (200 nm) domain shows strong ballistic suppression compared to bulk silicon; conductivity rises toward the bulk value for longer wires.
 
-Now, we can try another approach to the [thermal conductivity calculation](../theory/themal-conductivity-calculation.md#mean-free-path-approach). We take the same input file but reduce the number of phonons to 30 and run it with `-s` flag:
+Now, we can try another approach to the [thermal conductivity calculation](../theory/themal-conductivity-calculation.md#mean-free-path-approach). We take the same input file and run it with `-s` flag, with `NUMBER_OF_PARTICLES` reduced to a few hundred:
 
 ```
 freepaths -s nanowire.py
@@ -42,4 +42,4 @@ The program calculates [the integral over the phonon branches](../theory/themal-
 * The software does not give correct results if pillars are present in the simulation.
 * Because the calculation relies on the pixel grid to calculate the profiles, make sure that pixels are small enough and maps look good (some discontinuities in the pixels adjacent to holes are expected and correct).
 * Simulate enough phonons (> 5000) to get valid results.
-* Ensure that [time parameters](../getting-started/config-file-creation-guide.md#simulation-time-parameters) are set correctly.
+* Ensure that [time parameters](../getting-started/config-file-creation-guide.md#time) are set correctly.

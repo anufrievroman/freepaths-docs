@@ -6,14 +6,14 @@ There is an alternative method for adding new shapes by using the very flexible 
 
 ## Understanding the code structure
 
-All holes and pillars are defined in the [holes.py](https://github.com/anufrievroman/freepaths/blob/master/freepaths/holes.py) file, and each hole and pillar is defined as a class in this file. For the hole to work with FreePATHS, some requirements need to be fulfilled. (Pillars have an added requirement of needing to have both `x0` and `y0` as class attributes). I will walk you through the requirements step by step in the following sections. Refer to the other holes to see how they work if you need some inspiration.
+All holes and pillars are defined in the [scatterers.py](https://github.com/anufrievroman/freepaths/blob/master/freepaths/scatterers.py) file, and each hole and pillar is defined as a class in this file. For the hole to work with FreePATHS, some requirements need to be fulfilled. (Pillars have an added requirement of needing to have both `x0` and `y0` as class attributes). I will walk you through the requirements step by step in the following sections. Refer to the other holes to see how they work if you need some inspiration.
 
 ## Creating a minimal example
 
 The class must have some predefined functions to work, and I will go through them one by one. Let's start by creating the class and its `__init__` method:
 
 ```python
-class NewHole(Hole)
+class NewHole(Hole):
     def __init__(self):
         pass
 ```
@@ -88,7 +88,7 @@ Now you can just run the simulation again and make sure your hole shows up corre
 
 ## Making the hole functional
 
-The last step is to add the scattering behavior in the `check_if_scattering` method. This is a bit more difficult, and I will explain the basics here, but please look at how it is done in the [holes.py](https://github.com/anufrievroman/freepaths/blob/master/freepaths/holes.py) file.
+The last step is to add the scattering behavior in the `scatter` method. This is a bit more difficult, and I will explain the basics here, but please look at how it is done in the [scatterers.py](https://github.com/anufrievroman/freepaths/blob/master/freepaths/scatterers.py) file.
 
 In the `scatter` method, we need to calculate the angle with which the phonon is striking the hole. After that, usually a scattering function is called which will return a scattering event and put it into `scattering_types.holes` and it will change `ph.phi` and `ph.theta` to correspond to the direction after the scattering. Oftentimes, you don't need to create a new scattering function, but you can use one of the ones in the [scattering\_primitives.py](https://github.com/anufrievroman/freepaths/blob/master/freepaths/scattering\_primitives.py) file. One example of a hole that uses a scattering function is `CircularHole`. Some holes have their scattering behavior programmed in, like `ParabolaBottom` for example.
 
@@ -132,6 +132,8 @@ HOLES                          = [NewHole(x=0, y=LENGTH/2, size_x=300e-9, size_y
 PARTICLE_SOURCES                 = [Source(x=0, y=0, z=0, size_x=WIDTH,  size_y=0, size_z=THICKNESS, angle_distribution="random")]
 ```
 
+If carriers should feel a surface depletion layer around the hole (the `SURFACE_POTENTIAL` parameter), also override the `is_inside_depleted(self, x, y, z, cf, depletion)` method, which checks whether the point is within `depletion` of the hole. Otherwise, the hole has no depletion layer.
+
 ## Afterword
 
-I hope you enjoyed this small tutorial and that you managed to make your hole work 😉. If the hole works well, feel free to make a pull request into the main repository so that other people can use it. But please ensure that the pull request is clean and does not contain temporary files or unrelated changes.
+I hope you enjoyed this small tutorial and that you managed to make your hole work 😉. If the hole works well, feel free to make a pull request into the main repository so that other people can use it. Please add the new shape to `tests/surface_cases.py`, so that the tests check its scattering, and ensure that the pull request is clean and does not contain temporary files or unrelated changes.

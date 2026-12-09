@@ -17,7 +17,7 @@ from scipy.constants import electron_volt
 MEDIA_FERMI_LEVEL = -50e-3 * electron_volt
 ```
 
-The example file also sets `MEAN_MAPPING_CONSTANT = 1.4e-5`, the pre-calibrated calibration constant C that converts the raw Monte Carlo flux into physical units for this material and Fermi level. If you adapt this example to your own structure or material, you will need to recalibrate this value yourself — see the [MEAN\_MAPPING\_CONSTANT parameter](../getting-started/config-file-creation-guide.md#electron-parameters) for the required two-step workflow.
+The example file also sets `MEAN_MAPPING_CONSTANT = 7.2e-14`, the calibration constant C that converts the raw Monte Carlo flux into physical units, obtained from the same domain without holes. If you adapt this example to your own structure or material, you will need to recalibrate this value yourself — see the [MEAN\_MAPPING\_CONSTANT parameter](../getting-started/config-file-creation-guide.md#electron-parameters) for the required two-step workflow.
 
 To run the simulation for electrons, use the `-e` flag as follows:&#x20;
 
@@ -37,7 +37,7 @@ From the transport distribution function, the electrical conductivity $$\sigma$$
 
 <div><figure><img src="../.gitbook/assets/image (30).png" alt="" width="534"><figcaption></figcaption></figure> <figure><img src="../.gitbook/assets/image (31).png" alt="" width="563"><figcaption></figcaption></figure></div>
 
-Thus, the values obtained for our specific Fermi level are about $$\sigma$$ = 85 kS/m and S = 0.3 mV/K, roughly in the range reported in the experiments \[1]. The uncertainty comes from the fact that the Fermi level in the experimental samples is usually not known and only roughly estimated from the doping level, which in turn is also approximated. Thus, these simulations work best to compare different structures on the same wafer with the same doping rather than to obtain absolute values.
+Thus, the values obtained for our specific Fermi level are about $$\sigma$$ = 13 kS/m and S = −0.35 mV/K. The comparison with experiments \[1] is limited by the fact that the Fermi level in the experimental samples is usually not known and only roughly estimated from the doping level, which in turn is also approximated. Thus, these simulations work best to compare different structures on the same wafer with the same doping rather than to obtain absolute values.
 
 #### References
 

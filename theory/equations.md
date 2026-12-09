@@ -88,7 +88,7 @@ is the direction of the radius through the point of collision, i.e. of the norma
 
 **Interface between layers** (normal along _x_)
 
-The same as for the vertical wall. Note that this is the angle in 3D: the in-plane angle π/2 − θ alone would ignore the out-of-plane component of the motion and treat the phonon as closer to normal incidence than it is.
+The same as for the vertical wall.
 
 ### Specular scattering probability
 
@@ -130,6 +130,6 @@ $$
 \mathbf{d}' = \mu\,\mathbf{n} + \sqrt{1-\mu^2}\,(cos(\psi)\,\mathbf{t}_1 + sin(\psi)\,\mathbf{t}_2)
 $$
 
-from which the new angles are θ' = arctan2(d'<sub>x</sub>, d'<sub>y</sub>) and φ' = arcsin(d'<sub>z</sub>). The same distribution is used for the re-emission at the hot side and for the sources with `angle_distribution="lambert"`. Before November 2026 (FreePATHS issue #31), θ and φ were drawn independently, which does not give the Lambert distribution in 3D: the outgoing directions were biased towards the normal on the side walls and towards grazing angles on the top and bottom surfaces.
+from which the new angles are θ' = arctan2(d'<sub>x</sub>, d'<sub>y</sub>) and φ' = arcsin(d'<sub>z</sub>). The same distribution is used for the re-emission at the hot side and for the sources with `angle_distribution="lambert"`.
 
 If the new direction would immediately cross another boundary (near an edge, for example), that boundary is checked and scattered on within the same time step, so that phonons do not leave the structure.

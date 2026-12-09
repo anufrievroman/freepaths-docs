@@ -14,8 +14,6 @@ The first section explains the most important parameters, the second section pre
 
 Although the default values shown on this page are set to realistic values and should work fine if not provided, I still recommend reading this entire page to learn about all of FreePATHS's features and to avoid overlooking anything when setting up your simulation.
 
-Please be advised that the information on this page might not be quite up-to-date.
-
 After learning about the parameters, please look at the example files provided [here](https://github.com/anufrievroman/freepaths/tree/master/examples), some of which have further explanations on the wiki.
 
 ### Basic parameters
@@ -102,6 +100,9 @@ HOT_SIDE_POSITION_LEFT           = False
 There will not be a section for every parameter in this section because it would be redundant.\
 To set a wall to be solid, set the corresponding `INCLUDE_..._SIDEWALL = True` and set `COLD_SIDE_POSITION_... = False` and `HOT_SIDE_POSITION_... = False`. The same goes if you want to set a wall to a hot or cold side. If a wall is assigned multiple functions, an error will occur. And if you want a wall to be open, set all three parameters to `False`.
 
+➡️ `RETHERMALIZATION_ON_HOT_SIDES` : bool\
+If `True` (default), a phonon that returns to a hot side is absorbed by it and a new phonon is emitted diffusely, with a new frequency and branch drawn from the emission distribution. If `False`, the simulation of a phonon ends when it returns to a hot side.
+
 <figure><img src="../.gitbook/assets/default_setup.png" alt="" width="249"><figcaption><p>Top view of a default simulation domain.</p></figcaption></figure>
 
 #### Particle sources
@@ -148,7 +149,7 @@ PILLARS = []
 ```
 
 ➡️ `HOLES` : list\
-To build any structure in FreePATHS holes are used. A hole has a certain shape and cuts through the simulation domain in the z direction. A selection of holes and their parameters are shown in the image below. If you want to look at the holes and their parameters in more detail, take a look at the [holes.py](https://github.com/anufrievroman/freepaths/blob/master/freepaths/holes.py) file. I also recommend taking a look at the [all\_shapes.py](https://github.com/anufrievroman/freepaths/blob/master/examples/all_shapes.py) example file.
+To build any structure in FreePATHS holes are used. A hole has a certain shape and cuts through the simulation domain in the z direction. A selection of holes and their parameters are shown in the image below. If you want to look at the holes and their parameters in more detail, take a look at the [scatterers.py](https://github.com/anufrievroman/freepaths/blob/master/freepaths/scatterers.py) file. I also recommend taking a look at the [all\_shapes.py](https://github.com/anufrievroman/freepaths/blob/master/examples/all_shapes.py) example file.
 
 <figure><img src="../.gitbook/assets/shapes.png" alt=""><figcaption><p>Possible shapes of holes and walls with their respective parameters.</p></figcaption></figure>
 
@@ -188,10 +189,10 @@ LOW_MEMORY_USAGE = False
 ```
 
 ➡️ `NUMBER_OF_PROCESSES` : int\
-Every phonon is simulated independently, one after the other. To speed up the calculation, the phonons should be distributed across multiple processes, which will each simulate phonons independently. This value should be set to a value close to the number of threads your processor has. Please take note that the progress percentage displayed in the terminal is the progress of a single process, and that some processes will take longer than others to finish.
+Every phonon is simulated independently, one after the other. To speed up the calculation, the phonons should be distributed across multiple processes, which will each simulate phonons independently. This value should be set to a value close to the number of threads your processor has. Please take note that the progress percentage displayed in the terminal is the progress of a single process, and that some processes will take longer than others to finish. In the MFP sampling mode, this parameter is ignored and each phonon branch runs in its own process.
 
 ➡️ `LOW_MEMORY_USAGE` : bool\
-When set to true, it will use less memory, which may help with heavy calculations, but will not save the mean free path data.
+When set to true, it will use less memory, which may help with heavy calculations, but will not save the individual free paths (`All free paths.csv`) and the particle trajectories.
 
 ### Advanced simulation parameters
 
@@ -204,7 +205,7 @@ ISOTOPE_C13_CONCENTRATION = 0.0
 ```
 
 ➡️ `MEDIA` : str\
-This parameter describes what material the simulation domain is made of. Phonons speed and internal scattering behavior are examples of what is affected by this. Current choices are: `Si`, `SiGe`, `SiC`, `Graphite`, and `Diamond`. `AlN` has a tabulated dispersion but no relaxation-time model yet, so it cannot be used for full simulations.
+This parameter describes what material the simulation domain is made of. Phonons speed and internal scattering behavior are examples of what is affected by this. Current choices are: `Si`, `SiGe`, `SiC`, `Graphite`, and `Diamond`.
 
 ➡️ `IS_TWO_DIMENSIONAL_MATERIAL` : bool\
 If this is set to `True` the z dimension will be ignored and the simulation will take place only in the x-y plane. This is usually used for Graphene sheet simulation.
@@ -234,16 +235,12 @@ If the roughness is set to a very low value, the scattering will be mostly specu
 
 ```python
 INCLUDE_INTERNAL_SCATTERING        = True
-USE_DISPERSION_HEAT_CAPACITY       = True
 ```
 
 ➡️ `INCLUDE_INTERNAL_SCATTERING` : bool\
 If this is set to `False` phonons will not experience internal scattering. This means that they will only be scattered on Holes and simulation boundaries. This is mainly used for debugging and testing purposes.
 
-Phonon frequencies and branches are always sampled from the real phonon dispersion of the material, using the density of states weighted by the mode heat capacity and group velocity — the physically correct emission spectrum for a hot reservoir (a flux source emits proportionally to how fast each mode carries energy away). At each inelastic internal scattering event (Umklapp, 4-phonon) the phonon's branch and frequency are redrawn from the same dispersion-weighted distribution, modelling the anharmonic coupling that redistributes phonon energy among modes. Elastic events (impurity/mass-disorder) do not rethermalize — they only redirect the phonon, conserving its frequency and branch.
-
-➡️ `USE_DISPERSION_HEAT_CAPACITY` : bool\
-If `True` (default), the deposited phonon energy is converted to temperature using the heat capacity computed directly from the same dispersion branches that are sampled in the simulation (acoustic branches only). This makes the temperature profile and the resulting thermal conductivity self-consistent with the RTA integral. If `False`, the full experimental heat capacity (including optical branches) is used, which is physically more accurate for real materials but makes the simulated thermal conductivity incomparable to the model's own RTA prediction.
+Phonon frequencies and branches are always sampled from the real phonon dispersion of the material, using the density of states weighted by the mode heat capacity and group velocity — the physically correct emission spectrum for a hot reservoir (a flux source emits proportionally to how fast each mode carries energy away). At each inelastic internal scattering event (Umklapp, 4-phonon) the phonon's branch and frequency are redrawn from the same dispersion-weighted distribution, modelling the anharmonic coupling that redistributes phonon energy among modes. Elastic events (impurity/mass-disorder) do not rethermalize — they only redirect the phonon, conserving its frequency and branch. The deposited phonon energy is converted to temperature with the heat capacity of the same dispersion branches, which makes the temperature profile and the thermal conductivity consistent with the sampling.
 
 #### Grain boundary scattering
 
@@ -279,7 +276,7 @@ HYDRODYNAMIC_NORMAL_RESISTIVE           = False
 ```
 
 ➡️ `PHONON_HYDRODYNAMIC` : bool\
-The master switch. What it does depends on the simulation mode. In phonon tracing (the default mode) the Normal rate is added to the scattering clock and the simulation builds a self-consistent drift field: at each Normal event the phonon redraws its branch and frequency and then picks a new direction from the displaced Bose-Einstein distribution, biased toward the local drift velocity. In MFP sampling mode (`-s`) the Normal rate is likewise added to the clock, and a Callaway two-term thermal conductivity is computed and written to `Thermal conductivity Callaway.csv` as `kappa1`, `kappa2` and their sum; both this and the usual single-mode (SMRT) value are printed at the end of the run.
+The master switch. What it does depends on the simulation mode. In phonon tracing (the default mode) the Normal rate is added to the scattering clock and the simulation builds a self-consistent drift field: at each Normal event the phonon redraws its branch and frequency and then picks a new direction from the displaced Bose-Einstein distribution, biased toward the local drift velocity. In MFP sampling mode (`-s`) the Normal events are not simulated; instead, a Callaway two-term thermal conductivity is computed from the measured resistive mean free paths and the Normal rate and written to `Thermal conductivity Callaway.csv` as `kappa1`, `kappa2` and their sum; both this and the usual single-mode (SMRT) value are printed at the end of the run.
 
 ➡️ `NUMBER_OF_HYDRODYNAMIC_PRERUNS` : int\
 How many drift-field-building passes to perform before the reported run. Used in phonon tracing only. The total number of passes is this number plus one: the drift field is held frozen within each pass and updated between passes, and the final reported run reads the converged field without updating it further.
@@ -331,7 +328,7 @@ ELECTRON_MFP                     = 10e-9   # [m]
 DOPING_CONCENTRATION             = 0.0     # [m^-3]
 SURFACE_POTENTIAL                = 0.0     # [eV]
 DEPLETION_DOPING                 = 0.0     # [m^-3]
-MEAN_MAPPING_CONSTANT            = 5e-6    # [m²]
+MEAN_MAPPING_CONSTANT            = None    # [m²]
 MEDIA_FERMI_LEVEL                = None    # [J]
 FERMI_LEVEL_LOWER_BOUND          = -0.2    # [eV]
 FERMI_LEVEL_UPPER_BOUND          =  0.1    # [eV]
@@ -360,11 +357,11 @@ The Fermi level of the material in joules, measured from the conduction band min
 ➡️ `MEAN_MAPPING_CONSTANT` : float or None\
 This is the calibration constant C that maps the raw MC travel-time results to physically correct units. It must be obtained from a **two-step workflow**:
 
-**Step 1 — calibration run:** Set `MEAN_MAPPING_CONSTANT = None` and run the simulation on a **pristine structure with no holes or other scatterers**. FreePATHS will automatically compute C and save it to `Data/Mapping constant.csv`. Note the value at your material's Fermi level.
+**Step 1 — calibration run:** Set `MEAN_MAPPING_CONSTANT = None` and run the simulation on a **pristine structure with no holes or other scatterers**, with the same domain size as the nanostructured one, since C depends on it. FreePATHS will automatically compute C and save it to `Data/Mapping constant.csv`. Note the value at your material's Fermi level.
 
-**Step 2 — production runs:** Set `MEAN_MAPPING_CONSTANT` to the value obtained in step 1 (e.g. `MEAN_MAPPING_CONSTANT = 5e-6`) and run the simulation on your nanostructured geometry. FreePATHS will use this fixed C for all subsequent calculations.
+**Step 2 — production runs:** Set `MEAN_MAPPING_CONSTANT` to the value obtained in step 1 and run the simulation on your nanostructured geometry. FreePATHS will use this fixed C for all subsequent calculations.
 
-If you skip step 1 and leave `MEAN_MAPPING_CONSTANT = None` while running on a nanostructured sample (with holes, pores, etc.), FreePATHS will recompute C from the nanostructured travel times, which conflates the geometry effect with the calibration and gives incorrect results. The value `5e-6` shown in the example is only a placeholder — you must determine it for your specific material and temperature. See [this page for more details on C](../theory/electrical-conductivity.md).
+By default, `MEAN_MAPPING_CONSTANT = None`, so C is calibrated on the simulated structure itself. This is correct for a pristine structure, but for a nanostructured sample (with holes, pores, etc.) it conflates the geometry effect with the calibration and gives incorrect results, so use the two-step workflow above. See [this page for more details on C](../theory/electrical-conductivity.md).
 
 ➡️ `FERMI_LEVEL_LOWER_BOUND` / `FERMI_LEVEL_UPPER_BOUND` : float\
 These define the range of Fermi levels (in eV, measured from the conduction band minimum) over which the post-processing integrals for σ, S, and PF are evaluated. The default range of −0.2 to +0.1 eV covers the intrinsic and lightly-doped regimes at 300 K. Extend the lower bound (e.g. to −0.4 eV) if you need to cover near-intrinsic or p-type conditions, or raise the upper bound for heavily n-doped samples. Note that this is a post-processing sweep only — it does not affect which electrons are simulated.
@@ -445,7 +442,7 @@ LOW_MEMORY_USAGE = False
 ```
 
 ➡️ `OUTPUT_PATH_ANIMATION` : bool\
-Set this to `True` to generate an animation. The result is written as `Animated paths XY.gif` in the results folder, assembled from the individual frames in the `Frames` subfolder, which is removed afterwards.
+Set this to `True` to generate an animation. The result is written as `Animated paths XY.gif` in the results folder, assembled from the individual frames saved in the `Frames` subfolder.
 
 ➡️ `OUTPUT_ANIMATION_FPS` : int\
 Each timestep corresponds to one frame. This parameter determines the playback speed of the frames in the generated video. Please note that all particles will start flying at the beginning of the video. The GIF format stores frame delays in hundredths of a second, so the requested rate is rounded to the nearest such step: 24 frames per second, for instance, is stored as 40 ms per frame and plays back at 25.

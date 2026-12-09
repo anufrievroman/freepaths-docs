@@ -42,6 +42,5 @@ The file `information.txt` also contains various statistical insights, like the 
 1.60% - scattering on top and bottom walls (90.00% - diffuse, 10.00% - specular)
 0.78% - rethermalization at the hot side
 71.27% - internal scattering processes
-18.33% - scattering on interfaces (24.08% - diffuse, 75.92% - specular)
-67.81% - transmission through interfaces (24.72% - diffuse, 75.28% - specular)
+18.33% - scattering on interfaces (24.08% - diffuse, 75.92% - specular), of which 67.81% - transmission, 32.19% - reflection
 ```

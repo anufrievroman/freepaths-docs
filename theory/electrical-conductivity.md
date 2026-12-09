@@ -80,12 +80,12 @@ $$
 ZT = \frac{S^2 \sigma}{\kappa_{el} + \kappa_{ph}} T
 $$
 
-FreePATHS computes ZT vs Fermi level and saves it to `Data/ZT.csv` and `ZT.pdf`, but only when the phonon thermal conductivity $$\kappa_{ph}$$ is available in the same output folder. This means **phonon simulations must be run first**, in the same `OUTPUT_FOLDER_NAME`, before running the electron simulation:
+FreePATHS computes ZT vs Fermi level and saves it to `Data/ZT.csv` and `ZT.pdf`, but only when the phonon thermal conductivity $$\kappa_{ph}$$ is available in the same output folder. With the MFP sampling result, the material thermal conductivity is divided by (1 + φ/2), where φ is the porosity, which matches the porosity convention of the electrical conductivity. This means **phonon simulations must be run first**, in the same `OUTPUT_FOLDER_NAME`, before running the electron simulation:
 
 1. Run a phonon simulation (main tracing or MFP sampling mode) for your structure. This writes `Data/Average thermal conductivity.csv` or `Data/Thermal conductivity from MFP.csv` to the output folder.
 2. Run the electron simulation (`-e` flag) with the same `OUTPUT_FOLDER_NAME`. FreePATHS will find the phonon κ file and compute ZT automatically.
 
-If no phonon κ file is found, FreePATHS will print a warning and skip the ZT output.
+If no phonon κ file is found, FreePATHS prints a message and skips the ZT output.
 
 ### Mapping constant C
 
@@ -97,9 +97,7 @@ $$
 C = \left\langle \frac{\sigma_\mathrm{BTE}(E_f)}{\sigma_\mathrm{MC,\,raw}(E_f)} \right\rangle_{E_f}
 $$
 
-where the raw MC conductivity is computed from $$\Xi_\mathrm{MC,\,raw}(E) = F(E)\,g(E)$$.
-
-where the analytical (bulk) conductivity in the numerator is computed from:
+where the raw MC conductivity is computed from $$\Xi_\mathrm{MC,\,raw}(E) = F(E)\,g(E)$$, and the analytical (bulk) conductivity in the numerator from:
 
 $$
 \Xi_\mathrm{bulk}(E) = \frac{\Lambda}{3} \cdot v(E) \cdot g(E)

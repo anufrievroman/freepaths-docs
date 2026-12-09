@@ -14,7 +14,7 @@ $$
 J = - \kappa \nabla T,
 $$
 
-In this approach, we use the main algorithm of FreePATHS to obtain heat flux (J) and temperature gradient (dT/dL) in the steady state regime. An [example of such simulation is described here](../basic-tutorials/nanowire.md). To use this approach, one must understand the [time parameters of the simulation](../getting-started/config-file-creation-guide.md#simulation-time-parameters). Specifically, that over several timeframes, the simulation is trying to achieve steady state thermal flow and then measured the profiles used for the thermal conductivity calculation.
+In this approach, we use the main algorithm of FreePATHS to obtain heat flux (J) and temperature gradient (dT/dL) in the steady state regime. An [example of such simulation is described here](../basic-tutorials/nanowire.md). To use this approach, one must understand the [time parameters of the simulation](../getting-started/config-file-creation-guide.md#time). Specifically, that over several timeframes, the simulation is trying to achieve steady state thermal flow and then measured the profiles used for the thermal conductivity calculation.
 
 <figure><img src="../.gitbook/assets/image (14).png" alt="" width="563"><figcaption><p>Schematic of the simulation time.</p></figcaption></figure>
 
@@ -26,7 +26,7 @@ Likewise, heat flux profiles converge to the flat line in the last few time fram
 
 <figure><img src="../.gitbook/assets/image (17).png" alt="" width="563"><figcaption><p>Heat flux profiles converge to the flat line in the steady state.</p></figcaption></figure>
 
-Then, the temperature gradient is obtained by a linear regression on the temperature profile and the heat flux value through the mean over the heat flux profile. By default, the whole length of the structure is used, but the `GRADIENT_FIT_RANGE` parameter can restrict both the fit and the average to the interior of the structure (for example, the central 20–80% of the length) to exclude the regions near the contacts, where the transport is quasi-ballistic and the temperature profile deviates from linear. The thermal conductivity is then obtained from Fourier law. As the simulation progresses and reaches the steady state, the thermal conductivity converges to a stable value:
+Then, the temperature gradient is obtained by a linear regression on the temperature profile and the heat flux value through the mean over the heat flux profile. The `GRADIENT_FIT_RANGE` parameter restricts both the fit and the average to the interior of the structure, by default the central 10–90% of the length, to exclude the regions near the contacts, where the transport is quasi-ballistic and the temperature profile deviates from linear. The thermal conductivity is then obtained from Fourier law. As the simulation progresses and reaches the steady state, the thermal conductivity converges to a stable value:
 
 <figure><img src="../.gitbook/assets/image (15).png" alt="" width="563"><figcaption><p>Thermal conductivity converges as the system reaches steady state.</p></figcaption></figure>
 
@@ -34,7 +34,7 @@ In this regime, two values of the thermal conductivity are calculated, the effec
 
 ## Mean free path approach
 
-Alternatively, you can run FreePATHS in the mean free path sampling mode, which is designed to calculate the thermal conductivity by integrating phonon dispersion and sampling the phonon relaxation time (or phonon mean free paths) for each frequency. To run the program in this mode, reduce the number of phonons to about 30 and add the `-s` flag in the command:
+Alternatively, you can run FreePATHS in the mean free path sampling mode, which is designed to calculate the thermal conductivity by integrating phonon dispersion and sampling the phonon relaxation time (or phonon mean free paths) for each frequency. In this mode, `NUMBER_OF_PARTICLES` is the number of phonons per branch, each sampling one interval of the dispersion, and a few hundred is usually enough. To run the program in this mode, add the `-s` flag in the command:
 
 ```
 freepaths -s your_input_file.py
@@ -48,7 +48,7 @@ $$
 
 where _k_ is the Boltzmann constant, ω(q) and _v_(q) are the frequency and group velocity on the branch _j_ of the phonon dispersion at the wavevector _q._ The phonon relaxation time _τ_ (or the phonon mean free path Λ = _v_(_q_)·τ) is measured by running phonons through the structure and recording the average of the distances between diffuse scattering events.
 
-For example, if we take the same input file as in [the nanowire example](../basic-tutorials/nanowire.md), reduce the number of phonons to 30 and run it with `-s` flag:
+For example, if we take the same input file as in [the nanowire example](../basic-tutorials/nanowire.md) and run it with `-s` flag:
 
 ```
 freepaths -s nanowire.py
@@ -71,5 +71,7 @@ One must distinguish two different quantities, _material_ and _effective_ therma
 The **effective thermal conductivity** is essentially the conductivity of a "black box" structure with a given thickness, width, and length, regardless of how much material has been removed inside the box. This quantity is useful in engineering, but note that it can be physically misleading as one can achieve the effective conductivity even below the amorphous limit simply removing lots of material, for example by making dense holes.&#x20;
 
 The **material thermal conductivity** takes into account the volume reduction due to material removal and essentially represents the thermal conductivity of the material between the holes. This quantity typically reflects the reduction in thermal conductivity caused by phonon scattering on the holes.
+
+In the MFP sampling mode, the integral gives the material thermal conductivity, and the effective one is obtained with the Eucken factor (1 − φ)/(1 + φ/2), where φ is the porosity.
 
 Likewise, you'll see that there are profiles for effective and material heat flux, which follows the same logic that material heat flux is the flux that was corrected by the absent volume of the holes, which usually creates jumps of the heat flux around the holes.
