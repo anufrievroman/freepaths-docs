@@ -17,6 +17,10 @@
 * [Other equations](theory/equations.md)
 * [Transmission equations](theory/transmission-equations.md)
 
+## Validation
+
+* [Physical limits](validation/physical-limits.md)
+
 ## Basic tutorials
 
 * [Nanowire](basic-tutorials/nanowire.md)
