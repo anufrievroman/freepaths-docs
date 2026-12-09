@@ -179,7 +179,7 @@ Interfaces represent vertical planes on which phonon can either pass, or be scat
 VerticalPlane(position_x=0, inner_material='SiGe', outer_material=MEDIA, depth = THICKNESS)
 ```
 
-The transmission will be calculated using the [equations from this section](../basic-tutorials/thin-layers.md).
+The transmission will be calculated using the [equations from this section](../theory/transmission-equations.md).
 
 #### Multiprocessing and resources
 
