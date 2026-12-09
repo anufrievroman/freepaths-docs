@@ -261,7 +261,11 @@ The standard deviation of the grain size, in meters. Each phonon is assigned a g
 ➡️ `GRAIN_ROUGHNESS` : float\
 The RMS disorder width of the grain boundary, in meters, used in a Soffer-type specularity factor: at low frequencies (long wavelengths) the boundary appears smooth and phonons pass through, while at high frequencies it acts as a diffuse scatterer. Typical values are 100 nm–10 µm for `GRAIN_SIZE` and 0.5–2 nm for `GRAIN_ROUGHNESS`.
 
-#### Phonon hydrodynamics
+#### Phonon hydrodynamics (experimental)
+
+{% hint style="info" %}
+This is an experimental feature. Only the Callaway thermal conductivity computed in MFP sampling mode (`-s`) has been validated so far: for bulk graphite at 300 K it agrees with Boltzmann transport calculations and measurements. The drift field of the tracing mode is under development, see the warning below.
+{% endhint %}
 
 Normally FreePATHS treats every internal scattering event as resistive, which is the standard relaxation-time approximation. Setting these parameters additionally models momentum-conserving Normal (N) scattering, which enables phonon Poiseuille flow: N collisions redistribute momentum among phonons without destroying it, resistive scattering is comparatively rare, and the diffuse walls become the only momentum sink. This is off by default, so every other mode behaves exactly as before.
 
