@@ -17,11 +17,11 @@ Real materials have a spectrum of mean free paths, so most closed-form results a
 
 ## Diffusive limit
 
-A 1.2 µm long box (20 mean free paths) with specular walls behaves as bulk, so the Fourier approach should give κ = C v² τ / 3. The figure shows how the result converges with the number of particles. The [mean free path approach](../theory/themal-conductivity-calculation.md#mean-free-path-approach) (`-s` flag) gives 120.9 W/m·K with only 300 particles per branch.
+A 2.4 µm long box (40 mean free paths) with specular walls behaves as bulk, so the Fourier approach should give κ = C v² τ / 3. The figure shows how the result converges with the number of particles: each point is the mean of four independent runs, and the error bar is the spread between them. The [mean free path approach](../theory/themal-conductivity-calculation.md#mean-free-path-approach) (`-s` flag) gives 121.4 W/m·K with only 300 particles per branch.
 
-<figure><img src="../.gitbook/assets/validation_diffusive_limit.png" alt="" width="563"><figcaption><p>Thermal conductivity of the bulk gray medium vs number of particles.</p></figcaption></figure>
+<figure><img src="../.gitbook/assets/validation_diffusive_limit.png" alt="" width="563"><figcaption><p>Thermal conductivity of the bulk gray medium vs number of particles, mean and spread of four runs.</p></figcaption></figure>
 
-The error bars come from the fluctuations between the timeframes of the steady state and may underestimate the statistical error, as the 8000 particles point shows. To estimate the uncertainty of a result, it is safer to compare several runs or particle numbers.
+The spread between runs falls from ±14 W/m·K at 500 particles to ±1.7 W/m·K at 16000. The error that FreePATHS reports for a single run comes from the fluctuations between the timeframes of the steady state and can be several times smaller than this spread, so to estimate the uncertainty of a result it is safer to compare several runs.
 
 ## Ballistic limit
 
@@ -49,8 +49,8 @@ The fraction of particles that pass through a duct with fully diffuse walls, ent
 
 | Case                    | Reference         | FreePATHS     | Exact         | Deviation |
 | ----------------------- | ----------------- | ------------- | ------------- | --------- |
-| Diffusive, Fourier      | C v² τ / 3        | 126.5 W/m·K   | 123.3 W/m·K   | +2.6%     |
-| Diffusive, MFP sampling | C v² τ / 3        | 120.9 W/m·K   | 123.3 W/m·K   | −2.0%     |
+| Diffusive, Fourier      | C v² τ / 3        | 124.5 W/m·K   | 123.3 W/m·K   | +0.9%     |
+| Diffusive, MFP sampling | C v² τ / 3        | 121.4 W/m·K   | 123.3 W/m·K   | −1.5%     |
 | Ballistic               | Landauer          | 1.585 GW/m²·K | 1.541 GW/m²·K | +2.8%     |
 | Film, 0.25 Λ            | Fuchs-Sondheimer  | 0.359         | 0.367         | −2.2%     |
 | Film, 0.5 Λ             | Fuchs-Sondheimer  | 0.518         | 0.522         | −0.7%     |
